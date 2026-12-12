@@ -1,0 +1,5 @@
+pair_id,label,baseline,corrected
+demo-01,1,0.95,0.95
+demo-02,0,0.90,0.70
+demo-03,1,0.80,0.90
+demo-04,0,0.60,0.60
