@@ -1,0 +1,13 @@
+cohort,reference,method,n,flags,AP,hits_at_100,hits_at_500
+complete,majority,kd_style,2190,1940,0.9222,93,461
+complete,majority,composite,2190,1940,0.9133,88,467
+matched,R1,kd_style,2189,2111,0.9492,92,464
+matched,R1,composite,2189,2111,0.9428,87,466
+matched,R2,kd_style,2189,1944,0.9125,89,456
+matched,R2,composite,2189,1944,0.9074,87,459
+matched,R3,kd_style,2189,302,0.3046,54,139
+matched,R3,composite,2189,302,0.4213,56,176
+matched,majority,kd_style,2189,1939,0.9222,93,461
+matched,majority,composite,2189,1939,0.9132,88,467
+matched,unanimous,kd_style,2189,240,0.2225,42,98
+matched,unanimous,composite,2189,240,0.3276,42,134

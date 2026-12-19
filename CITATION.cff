@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the software and identify the commit you used."
+title: "Binisaya-Calibrated Similarity"
+type: software
+authors:
+  - name: "Binisaya-Calibrated Similarity contributors"
+repository-code: "https://github.com/frenxpog1/Binisaya-Calibrated-Similarity"
+abstract: >-
+  Research software for comparing the spelling and supplied pronunciations of
+  drug names and evaluating rankings against individual and shared judgments.
+  Includes synthetic inputs and aggregate results from a study in Central Visayas.
+keywords:
+  - Cebuano
+  - look-alike sound-alike drug names
+  - ranking evaluation
+  - Editex
+  - ALINE

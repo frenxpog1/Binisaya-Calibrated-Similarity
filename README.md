@@ -1,66 +1,75 @@
 # Binisaya-Calibrated Similarity
 
-**A Cebuano-Parameterized Editex and Syllable-Stress Pipeline for Confusable Drug Name Detection**
+**Which potentially confusing drug names should a pharmacist review first?**
 
-[Explore Likoliko](https://likoliko-v3.vercel.app/) · [Preview the review portal](https://confusable-drugs.vercel.app/demo.html) · [Read the evaluation](docs/evaluation.md) · [Run the evaluator](#run-the-evaluator)
+A University of San Carlos research project on Cebuano-informed screening of look-alike and sound-alike (LASA) drug names. This repository scores pairs with supplied pronunciations and measures which concerns appear early in a ranked list.
 
-If pharmacists have time to inspect only 100 medicine-name pairs, which 100 should they see first? This University of San Carlos research project investigates whether modeling how Cebuano speakers may pronounce medicine names helps prioritize **look-alike and sound-alike (LASA)** pairs.
+[Score a pair](docs/SCORING.md) · [Evaluate a ranking](docs/evaluation.md) · [Read the findings](results/README.md) · [Explore the review portal](https://confusable-drugs.vercel.app/demo.html) · [Try Likoliko](https://likoliko-v3.vercel.app/)
 
-This is the main research repository. It explains the study, reports preliminary findings and provides code for comparing rankings. The applications live in separate repositories.
+## What changed in the first 500 pairs?
 
-## Project directory
+Three pharmacists gave definite decisions on the same **2,189 pairs**. We counted each pharmacist’s concerns separately, including pairs flagged by only one person. The Cebuano-informed composite placed **176 of R3’s 302 flags** in the first 500. The KD-style English baseline placed **139** there.
 
-| Project | What you can do | Website | Source |
-| --- | --- | --- | --- |
-| **Binisaya-Calibrated Similarity** | Study the method and compare two rankings on the same pairs | [Evaluation notes](docs/evaluation.md) | [Python evaluator](evaluate_rankings.py) |
-| **Confusable Drugs** | Explore the blinded review workflow and see how the study tracks progress | [Public preview](https://confusable-drugs.vercel.app/demo.html) | [Team repository](https://github.com/frenzteriod-hub/confusable-drugs) |
-| **Likoliko v3** | Generate Cebuano pronunciation candidates or compare two written names | [Current demo](https://likoliko-v3.vercel.app/) | [Source · private](https://github.com/frenxpog1/likoliko-v3) |
-| **LITOK v2** | Explore the earlier prototype with multiple pronunciation profiles | [Original demo](https://litok-v2.vercel.app/) | Historical source recorded as `frenzteriod-hub/litok-v2` at `f973fe6`. Current access is unverified. |
+![Change in flags compared with the English baseline. At 100 checks, the composite had two more R3 flags and the same 42 unanimous flags. At 500 it had 37 more R3 flags and 36 more unanimous flags.](results/review-limits.svg)
 
-**Study participants** can use [reviewer sign-in](https://confusable-drugs.vercel.app/login.html). The [admin dashboard](https://confusable-drugs.vercel.app/admin-dashboard.html) belongs to the same portal and requires administrator access. Visitors can use the public preview without an account.
+At 500 checks, the gain of 37 for R3 includes a net gain of 36 pairs flagged by all three pharmacists. The rows overlap. Across the full list, the English baseline had higher average precision for majority flags. [See the counts, definitions and limits](results/README.md).
 
-## How the study works
+## Try it locally
 
-1. **Build the name index.** The Philippine FDA registry snapshot contained 31,208 product records. The team derived an index of 25,167 names. Multiple product records can share a name.
-2. **Find candidate pairs.** The pipeline screens names for potential resemblance, retains a 30,000-pair shortlist and selects a shared workload of 20,000 pairs for expert review.
-3. **Score spelling and pronunciation separately.** Written similarity captures names that look alike. English pronunciation provides a comparison point. The Cebuano model generates plausible readings and compares them across four components.
-4. **Collect independent judgments.** Three reviewers classify each pair as LASA, Not LASA or Needs discussion. The review interface hides model scores and ranks.
-5. **Compare rankings.** Each method ranks the same eligible pairs. Average precision summarizes the ranking, while precision at a fixed review budget measures what reviewers find near the top.
+Use Python 3.10 or newer. These examples run on invented inputs. No account, API key or database is needed. With [uv](https://docs.astral.sh/uv/), run these commands from the repository root.
 
-### What goes into the Cebuano score?
-
-| Component | What it compares |
-| --- | --- |
-| Adjusted ALINE | Phonetic alignment after accounting for pronunciation-path costs |
-| Cebuano Editex | Spelling edits with reduced costs for grouped letters such as **f/p** and **v/b** |
-| Syllable shape | Similarity between the structures of corresponding syllables |
-| Stress | Agreement in estimated stress position, using a penultimate-stress assumption |
-
-The thesis assigns equal weight to each available component. When stress is undefined, each remaining component receives one third of the weight. The generated pronunciations are hypotheses that still require speaker validation.
-
-**Why the demo score differs.** LITOK v2 evolved into Likoliko v3, which defaults to Cebuano in both workflows. Try *Bioflu* in **Adapt a word** to see multiple possible readings. **Compare two names** combines an ALINE-style score with BI-SIM and normalized edit similarity. Use that display to explore pronunciation and spelling. Use the thesis scoring specification for the four-component research comparison.
-
-## Preliminary findings
-
-The historical poster snapshot contained **27,860 individual judgments**. Only **696 pairs** had responses from all three reviewers. On those pairs, the corrected Cebuano composite placed 95 majority-positive pairs in the first 100. A Kondrak–Dorr-style comparator placed 97.
-
-Only 74 of the 696 pairs received unanimous ratings. The study has yet to establish whether Cebuano adaptation improves ranking quality. These scores prioritize candidates for research review and cannot determine whether a medicine is safe to prescribe or dispense.
-
-[See the comparison table, agreement analysis and limitations →](docs/evaluation.md)
-
-## Run the evaluator
-
-From the repository root, use Python 3 with the standard library.
-
-```bash
-python3 evaluate_rankings.py examples/rankings.csv --k 2 4
-python3 -m unittest discover -s tests
+```sh
+uv sync --locked
+uv run --frozen binisaya-score examples/pair.json
+uv run --frozen binisaya-evaluate examples/toy_rankings.csv --budgets 3 5
+uv run --frozen python -m unittest discover -s tests
 ```
 
-The [four synthetic pairs](examples/rankings.csv) illustrate how rank order changes the result. At a budget of two, the baseline finds one positive pair and the corrected ranking finds both. At a budget of four, each finds the same two positives.
+<details>
+<summary>Use Python and pip instead</summary>
 
-For your own evaluation, provide a CSV with the header `pair_id,label,baseline,corrected`. Use one unique ID per pair, a binary reference label (1 for LASA, 0 otherwise) and two numeric scores where higher means more similar. Resolve or exclude ambiguous labels under a documented policy first. The evaluator consumes existing scores. It does not generate pronunciations or retrieve reviewer records.
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+binisaya-score examples/pair.json
+binisaya-evaluate examples/toy_rankings.csv --budgets 3 5
+python -m unittest discover -s tests
+```
 
-## Research priorities
+For Windows, see the [scorer setup](docs/SCORING.md). The [multi-reviewer evaluator](docs/evaluation.md) can also run without installing the scoring dependency.
 
-The AIRLiC 2027 revision focuses on aligning the batch scorer with the documented formula, improving reviewer agreement, measuring each component’s contribution and testing generalization on independent pairs. See the [evaluation checklist](docs/evaluation.md#what-would-make-the-comparison-reproducible) for the proposed checks.
+</details>
+
+| Task | Input | What to look for |
+| --- | --- | --- |
+| Score two names | [Pair with alternative readings](examples/pair.json) | The second reading of *Foluvem* best matches *Polubem*. The composite is 0.956786. |
+| Compare two lists | [Scores with three sets of votes](examples/toy_rankings.csv) | Among the first three pairs, R3 has 3 flags with the composite and 1.5 expected flags with KD-style because of a tie. |
+| Evaluate one binary reference | [Original four-row example](examples/rankings.csv) | Run `python3 evaluate_rankings.py examples/rankings.csv --k 2 4`. The original command still works. |
+
+## How the score works
+
+The scorer compares combinations of supplied readings. It averages sound alignment, Editex spelling similarity, syllable similarity and a stress proxy derived from syllable counts. If either name has one syllable, the other three features share the weight. The output includes the selected readings, component scores and English and spelling baselines.
+
+The [scoring guide](docs/SCORING.md) walks through one pair. The [evaluation guide](docs/evaluation.md) explains missing votes, discussion responses, average precision and ties. The package starts with supplied readings. The example does not require the private pronunciation engine.
+
+## Related projects
+
+| Project | Role |
+| --- | --- |
+| **Binisaya-Calibrated Similarity** | Research score, ranking evaluation, tests and [aggregate results](results/december-2026.csv) |
+| [Confusable Drugs](https://github.com/frenxpog1/confusable-drugs) | Candidate generation and a [score-blind review preview](https://confusable-drugs.vercel.app/demo.html) with fictional pairs |
+| [Likoliko v3](https://likoliko-v3.vercel.app/) | Interactive Cebuano readings and a separate three-feature comparison demo. Its source repository is private. |
+| [LITOK v2](https://litok-v2.vercel.app/) | Earlier pronunciation prototype |
+
+## Research background
+
+Our Cebuano study at the University of San Carlos builds on [PoC-PhOCA](https://github.com/Mango-Cats/PoC-PhOCA/tree/63ce072a32d2a45a5395a2aea0c60efb6aeea205), developed by Ganituen and colleagues at De La Salle University. Their work on adapting spellings before comparing pronunciation informed the design of this study. We also ran their published implementation as a separate comparison.
+
+Our contribution here is a way to score multiple possible readings and measure which concerns reach a pharmacist within a fixed number of reviews. We compare that ranking with a baseline adapted from [Kondrak and Dorr](https://doi.org/10.1016/j.artmed.2005.07.005).
+
+## Research use and citation
+
+The released examples contain no individual study votes. The [October snapshot](docs/october-snapshot.md) documents an earlier stage of review. A ranking indicates which pairs to examine. The study did not measure medication errors or test listeners with recorded speech.
+
+For the software citation, use [CITATION.cff](CITATION.cff) and identify the exact commit. To report an issue, use an invented example and omit private study files.

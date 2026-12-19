@@ -1,0 +1,25 @@
+# Environments and build output
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.coverage
+.pytest_cache/
+.DS_Store
+# Keep working data outside this repository. These are secondary safeguards.
+.env
+.env.*
+private/
+data/
+exports/
+*.sqlite*
+*.db
+*.jsonl
+*.pdf
+*.docx
+*.zip
+*.csv
+!examples/*.csv
+!results/*.csv

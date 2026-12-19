@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "binisaya-calibrated-similarity"
+version = "0.1.0"
+description = "Score supplied drug-name readings and evaluate review lists against separate pharmacist judgments."
+requires-python = ">=3.10"
+readme = "README.md"
+dependencies = ["nltk==3.10.2"]
+
+[project.urls]
+Repository = "https://github.com/frenxpog1/Binisaya-Calibrated-Similarity"
+
+[project.scripts]
+binisaya-score = "binisaya_similarity.scoring:main"
+binisaya-evaluate = "binisaya_similarity.metrics:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

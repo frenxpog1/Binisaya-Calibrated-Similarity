@@ -1,0 +1,29 @@
+{
+  "left": {
+    "name": "Foluvem",
+    "english_phonemes": ["F", "OW1", "L", "UW0", "V", "EH0", "M"],
+    "paths": [
+      {
+        "phonemes": ["F", "OW", "L", "UW", "V", "EH", "M"],
+        "syllables": ["fo", "lu", "vem"],
+        "cost": 0
+      },
+      {
+        "phonemes": ["P", "OW", "L", "UW", "B", "EH", "M"],
+        "syllables": ["po", "lu", "bem"],
+        "cost": 0.03
+      }
+    ]
+  },
+  "right": {
+    "name": "Polubem",
+    "english_phonemes": ["P", "OW1", "L", "UW0", "B", "EH0", "M"],
+    "paths": [
+      {
+        "phonemes": ["P", "OW", "L", "UW", "B", "EH", "M"],
+        "syllables": ["po", "lu", "bem"],
+        "cost": 0
+      }
+    ]
+  }
+}

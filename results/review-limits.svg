@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="944" height="388" viewBox="0 0 944 388" role="img" aria-labelledby="title desc">
+<title id="title">Change in flagged pairs found at two review limits</title>
+<desc id="desc">Cebuano composite minus KD-style on 2,189 matched pairs. Counts at 100 and 500 appear side by side. Overlapping rows should be read separately.</desc>
+<rect width="944" height="388" fill="#f7f9fa" rx="10"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#162d3d">
+<text x="26" y="38" font-size="23" font-weight="bold">Which flags appear earlier?</text>
+<text x="26" y="66" font-size="16" fill="#485d6c">Cebuano composite minus KD-style   ·   2,189 pairs   ·   December 2026</text>
+<path d="M26 118H918M26 249H918M26 341H918" stroke="#d3dee4"/>
+<g font-size="16" font-weight="bold"><text x="26" y="104">Flagged by</text><text x="215" y="104">First 100 pairs</text><text x="585" y="104">First 500 pairs</text></g>
+<path d="M252 126v207" stroke="#8499a2" stroke-width="1.2"/>
+<text x="26" y="149" font-size="17">R1</text>
+<rect x="222" y="135" width="30" height="16" fill="#974520" rx="2"/>
+<text x="212" y="149" text-anchor="end" font-size="17" font-weight="bold" fill="#974520">-5</text>
+<text x="26" y="191" font-size="17">R2</text>
+<rect x="240" y="177" width="12" height="16" fill="#974520" rx="2"/>
+<text x="230" y="191" text-anchor="end" font-size="17" font-weight="bold" fill="#974520">-2</text>
+<text x="26" y="233" font-size="17">R3</text>
+<rect x="252" y="219" width="12" height="16" fill="#006c65" rx="2"/>
+<text x="274" y="233" text-anchor="start" font-size="17" font-weight="bold" fill="#006c65">+2</text>
+<text x="26" y="279" font-size="17">At least two</text>
+<rect x="222" y="265" width="30" height="16" fill="#974520" rx="2"/>
+<text x="212" y="279" text-anchor="end" font-size="17" font-weight="bold" fill="#974520">-5</text>
+<text x="26" y="321" font-size="17">All three</text>
+<circle cx="252" cy="315" r="4" fill="#4e6271"/>
+<text x="262" y="321" text-anchor="start" font-size="17" font-weight="bold" fill="#4e6271">0</text>
+<path d="M622 126v207" stroke="#8499a2" stroke-width="1.2"/>
+<rect x="622" y="135" width="12" height="16" fill="#006c65" rx="2"/>
+<text x="644" y="149" text-anchor="start" font-size="17" font-weight="bold" fill="#006c65">+2</text>
+<rect x="622" y="177" width="18" height="16" fill="#006c65" rx="2"/>
+<text x="650" y="191" text-anchor="start" font-size="17" font-weight="bold" fill="#006c65">+3</text>
+<rect x="622" y="219" width="222" height="16" fill="#006c65" rx="2"/>
+<text x="854" y="233" text-anchor="start" font-size="17" font-weight="bold" fill="#006c65">+37</text>
+<rect x="622" y="265" width="36" height="16" fill="#006c65" rx="2"/>
+<text x="668" y="279" text-anchor="start" font-size="17" font-weight="bold" fill="#006c65">+6</text>
+<rect x="622" y="307" width="216" height="16" fill="#006c65" rx="2"/>
+<text x="848" y="321" text-anchor="start" font-size="17" font-weight="bold" fill="#006c65">+36</text>
+<text x="26" y="370" fill="#485d6c" font-size="15">Positive counts mean more flags in the same number of checks. The rows overlap.</text></g></svg>
